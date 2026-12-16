@@ -12,7 +12,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.database import Base, engine
 from app.models import models
-from app.api.v1 import users, auth, anime_list, news, recommendations, rag
+from app.api.v1 import users, auth, anime_list, news, recommendations, rag, retrospective
 
 load_dotenv()
 
@@ -36,6 +36,7 @@ app.include_router(users.router, prefix="/api/v1", tags=["Estatísticas e Usuár
 app.include_router(news.router, prefix="/api/v1", tags=["RSS News & ETL"])
 app.include_router(recommendations.router, prefix="/api/v1/recommendations", tags=["Recomendações (Machine Learning)"])
 app.include_router(rag.router, prefix="/api/v1/rag", tags=["Busca Semântica & RAG (IA)"])
+app.include_router(retrospective.router, prefix="/api/v1", tags=["Retrospectiva (Wrapped)"])
 
 
 # Arquivos estáticos e Dashboard Frontend
@@ -55,6 +56,17 @@ def dashboard():
         "docs": "/docs",
         "message": "API rodando perfeitamente!"
     }
+
+
+@app.get('/wrapped')
+@app.get('/wrapped/{username}')
+@app.get('/retrospectiva')
+@app.get('/retrospectiva/{username}')
+def wrapped_page(username: str = None):
+    wrapped_path = os.path.join(os.path.dirname(__file__), "static", "wrapped.html")
+    if os.path.exists(wrapped_path):
+        return FileResponse(wrapped_path)
+    return {"error": "Página de retrospectiva não encontrada."}
 
 if __name__ == "__main__":
     import uvicorn
