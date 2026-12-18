@@ -1081,6 +1081,11 @@
           <div class="feature-title">Analytics &amp; Métricas</div>
           <div class="feature-desc">Gráficos de linha do tempo, distribuição por status, notas e estúdios favoritos.</div>
         </div>
+        <a href="/wrapped" class="feature-card" style="text-decoration:none; color:inherit; display:block; border-color: rgba(139, 92, 246, 0.35);">
+          <div class="feature-icon">✨</div>
+          <div class="feature-title">Retrospectiva Anual (Wrapped)</div>
+          <div class="feature-desc">Veja seu ano estilo Spotify Wrapped &amp; Steam Replay e compartilhe seu link público ou modo Duo.</div>
+        </a>
       </div>
 
       <!-- Admin: Login OAuth -->
@@ -1103,6 +1108,9 @@
           </div>
         </div>
         <div class="action-buttons">
+          <button class="btn btn-secondary" id="wrappedBtn" onclick="openRetrospective()">
+            ✨ Retrospectiva
+          </button>
           <button class="btn" id="syncBtn" onclick="syncUserAPI()">
             <span id="syncBtnText">🔄 Sincronizar via API</span>
           </button>
@@ -2517,6 +2525,14 @@
     }
 
     // ── Actions ──────────────────────────────────
+    function openRetrospective() {
+      if (!activeUsername) {
+        window.location.href = '/wrapped';
+        return;
+      }
+      window.location.href = `/wrapped/${encodeURIComponent(activeUsername.trim().toLowerCase())}`;
+    }
+
     async function syncUserAPI() {
       if (!activeUsername) return;
       const btnText = document.getElementById('syncBtnText');
